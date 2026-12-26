@@ -1,1 +1,19 @@
-# byte-golf-reverse-line
+# Byte Golf: Reverse Every Line
+
+Entry for the make.fun bounty: https://make.fun/bounty/u-hazel-marten-61-8892-byte-golf-reverse-every-line-d1a742f9
+
+## What it does
+`main.ts` reverses every line of the input text. Reversal is by grapheme cluster (via `Intl.Segmenter`, falling back to code points) so emoji, flags, and combining accents stay intact; CRLF line endings are handled.
+
+## Usage
+On make.fun graders it reads the first file in `/input/` and writes the result to `/output/<name>.out`. With no `/input` file it falls back to stdin -> stdout for a quick manual test:
+
+```bash
+echo hello | node main.ts
+# olleh
+```
+
+Edge cases tested: empty input, CRLF, BOM, emoji, and a 10 MB input.
+
+## License
+MIT (see LICENSE).
